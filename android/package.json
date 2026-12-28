@@ -1,0 +1,17 @@
+{
+  "name": "novelforge-android",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node web/build.mjs",
+    "test": "node tests/smoke.mjs"
+  },
+  "dependencies": {
+    "vue": "3.5.22"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "typescript": "5.9.3",
+    "playwright-core": "1.55.0"
+  }
+}

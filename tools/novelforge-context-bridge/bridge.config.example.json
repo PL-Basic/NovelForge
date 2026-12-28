@@ -1,0 +1,16 @@
+{
+  "activeProfile": "default",
+  "profiles": [
+    {
+      "id": "default",
+      "name": "我的上游模型",
+      "protocol": "chat-completions",
+      "baseUrl": "https://api.example.com/v1",
+      "endpoint": "",
+      "apiKey": "",
+      "model": "your-model-id",
+      "authHeader": "Authorization",
+      "authPrefix": "Bearer "
+    }
+  ]
+}

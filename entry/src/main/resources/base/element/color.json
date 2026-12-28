@@ -1,0 +1,23 @@
+{
+  "color": [
+    {
+      "name": "start_window_background",
+      "value": "#F4F3EF"
+    },
+    { "name": "theme_paper", "value": "#F4F3EF" },
+    { "name": "theme_surface", "value": "#FFFFFF" },
+    { "name": "theme_surface_muted", "value": "#EDF1EF" },
+    { "name": "theme_ink", "value": "#242D2A" },
+    { "name": "theme_muted", "value": "#6B776F" },
+    { "name": "theme_accent", "value": "#285447" },
+    { "name": "theme_accent_fill", "value": "#285447" },
+    { "name": "theme_accent_soft", "value": "#E7EEE8" },
+    { "name": "theme_line", "value": "#DEDFD7" },
+    { "name": "theme_input_line", "value": "#8B968F" },
+    { "name": "theme_danger", "value": "#A84942" },
+    { "name": "theme_user_bubble", "value": "#E0EBE5" },
+    { "name": "theme_assistant_bubble", "value": "#FFFFFF" },
+    { "name": "theme_error_bubble", "value": "#FFF0F0" },
+    { "name": "theme_chat_background", "value": "#F7F8FB" }
+  ]
+}
