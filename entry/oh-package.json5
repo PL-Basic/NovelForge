@@ -4,7 +4,7 @@
   "description": "Please describe the basic information.",
   "main": "",
   "author": "",
-  "license": "",
+  "license": "MIT",
   "dependencies": {
     "libnovelforge_gguf.so": "file:./src/main/cpp/types/libnovelforge_gguf"
   }

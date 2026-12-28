@@ -47,3 +47,7 @@ npm.cmd ci
 在 `android/` 下执行 `npm.cmd run build` 和 `npm.cmd test -- --routes`，可用模拟回包在浏览器中验证主要流程和页面，无需真实模型密钥。测试不能替代真机验证。
 
 报告问题时请提供系统版本、复现步骤、预期和实际结果。使用虚构的短文本复现，提交前检查截图与日志，移除密钥、个人资料和私有对话。
+
+## 许可证
+
+NovelForge 采用 [MIT 许可证](LICENSE)。第三方组件遵循各自的许可证，详见[第三方声明](entry/src/main/resources/rawfile/third-party/gguf-notices.txt)。
