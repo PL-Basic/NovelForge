@@ -21,6 +21,22 @@ export struct DirectHistoryButton {
   }
 }
 
+class DirectHistorySource implements IDataSource {
+  private items: Conversation[] = []
+  private listeners: DataChangeListener[] = []
+
+  totalCount(): number { return this.items.length }
+  getData(index: number): Conversation { return this.items[index] }
+  registerDataChangeListener(listener: DataChangeListener): void { this.listeners.push(listener) }
+  unregisterDataChangeListener(listener: DataChangeListener): void {
+    this.listeners = this.listeners.filter((item: DataChangeListener) => item !== listener)
+  }
+  update(items: Conversation[]): void {
+    this.items = items
+    for (const listener of this.listeners) { listener.onDataReloaded() }
+  }
+}
+
 @Component
 export struct DirectHistoryDrawer {
   @Prop currentId: string = ''
@@ -29,7 +45,8 @@ export struct DirectHistoryDrawer {
   onSelect: (id: string) => void = () => {}
   onNewChat: () => void = () => {}
   onRenamed: (title: string) => void = () => {}
-  @State rows: Conversation[] = []
+  @State empty: boolean = true
+  private rows: DirectHistorySource = new DirectHistorySource()
   @State query: string = ''
   @State loading: boolean = true
   @State errorText: string = ''
@@ -83,11 +100,11 @@ export struct DirectHistoryDrawer {
         if (this.errorText) { Text(this.errorText).fontSize(14).fontColor(AppTheme.danger).padding(12) }
         if (this.loading) {
           LoadingProgress().width(28).height(28).color(AppTheme.accent)
-        } else if (!this.rows.length && !this.errorText) {
+        } else if (this.empty && !this.errorText) {
           Text(this.query.trim() ? '没有匹配的直聊' : '暂无直聊').fontSize(14).fontColor(AppTheme.muted).padding(24)
         }
         List({ scroller: this.scroller }) {
-          ForEach(this.rows, (item: Conversation, index: number) => {
+          LazyForEach(this.rows, (item: Conversation, index: number) => {
             ListItem() {
               Column() {
                 if (index === 0 || this.group(index) !== this.group(index - 1)) {
@@ -106,7 +123,11 @@ export struct DirectHistoryDrawer {
                 }.width('100%').backgroundColor(item.id === this.currentId ? AppTheme.accentSoft : Color.Transparent)
               }.width('100%')
             }
-          }, (item: Conversation, index: number) => `${item.id}:${item.title}:${index}:${this.query}`)
+          }, (item: Conversation, index: number) => {
+            // 日期标题取决于筛选后的上一条记录。
+            const previous: number = index === 0 ? 0 : this.rows.getData(index - 1).updatedAt
+            return `${item.id}:${index}:${item.updatedAt}:${previous}:${item.title}`
+          })
         }.width('100%').padding({ left: 8, right: 8, bottom: 16 }).layoutWeight(1)
       }.width('83%').constraintSize({ maxWidth: 360 }).height('100%').backgroundColor(AppTheme.surface)
         .id('directHistoryDrawer').enabled(!this.busy)
@@ -119,10 +140,12 @@ export struct DirectHistoryDrawer {
     }.width('100%').height('100%').backgroundColor('#55000000').transition(TransitionEffect.OPACITY)
   }
 
-  private group(index: number): string { return directHistoryGroup(this.rows[index]?.updatedAt ?? this.now, this.now) }
+  private group(index: number): string { return directHistoryGroup(this.rows.getData(index)?.updatedAt ?? this.now, this.now) }
   private filter(): void {
     const key = this.query.trim().toLowerCase()
-    this.rows = this.all.filter((item: Conversation) => item.title.toLowerCase().includes(key))
+    const matches: Conversation[] = this.all.filter((item: Conversation) => item.title.toLowerCase().includes(key))
+    this.empty = matches.length === 0
+    this.rows.update(matches)
   }
   private async load(): Promise<void> {
     try {
